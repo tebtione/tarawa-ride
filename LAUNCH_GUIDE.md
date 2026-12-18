@@ -6,7 +6,7 @@ This guide covers every operational step required to take **Tarawa Ride** from h
 
 ## Stage 1 — Security Hardening (Implemented in Code)
 The following protections are active in the application server and client:
-- **Session & Token Security**: Set a permanent 32+ character `AUTH_SESSION_SECRET` (`openssl rand -hex 32`) in your production environment so Email and Kiribati Phone (`+686`) sessions stay valid across server restarts.
+- **Session & Token Security**: Set a permanent 32+ character `AUTH_SESSION_SECRET` (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) in your production environment so Email and Kiribati Phone (`+686`) sessions stay valid across server restarts.
 - **CSRF & Origin Protection**: Cookie-authenticated state changes verify request origin against the host and `ALLOWED_ORIGINS`.
 - **Rate Limiting**: Login, registration, account lookup, and payout endpoints enforce request rate limits.
 - **Authenticated WebSockets**: Real-time dispatch sockets verify cryptographic session tokens and route private trip chats, earnings alerts, and SOS notifications strictly to trip participants and admins.
@@ -52,11 +52,13 @@ The repository includes `capacitor.config.ts` (`appId: com.tarawaride.app`), npm
 Run these commands on your macOS (iOS + Android) or Windows/Linux (Android) build machine:
 
 ```bash
-# 1. Install dependencies & Capacitor native platforms
+# 1. Install dependencies
 npm install
-npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios
 
 # 2. Point Capacitor at your deployed production HTTPS domain
+# PowerShell:
+$env:CAPACITOR_SERVER_URL = "https://<your-production-domain>"
+# macOS/Linux:
 export CAPACITOR_SERVER_URL="https://<your-production-domain>"
 
 # 3. Build web assets & create native projects (first time only)
